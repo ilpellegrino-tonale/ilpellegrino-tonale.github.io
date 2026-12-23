@@ -4,7 +4,7 @@
 <meta name="description" content="Il menu del ristorante Il Pellegrino, Hotel La Mirandola, Passo del Tonale.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#EEEAE2"><link rel="icon" href="img/logo.png">
-<link rel="preload" href="font/cg-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="font/fell-sc.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:CG;font-weight:500;font-display:swap;src:url(font/cg-latin.woff2)}
 @font-face{font-family:CG;font-weight:500;font-display:swap;src:url(font/cg-latin-ext.woff2);unicode-range:U+100-2AF,U+1E00-1EFF}
@@ -12,20 +12,25 @@
 @font-face{font-family:CG;font-weight:500;font-style:italic;font-display:swap;src:url(font/cgi-latin-ext.woff2);unicode-range:U+100-2AF,U+1E00-1EFF}
 @font-face{font-family:Jost;font-weight:400;font-display:swap;src:url(font/jost-latin.woff2)}
 @font-face{font-family:Jost;font-weight:400;font-display:swap;src:url(font/jost-latin-ext.woff2);unicode-range:U+100-2AF,U+1E00-1EFF}
+@font-face{font-family:Fell;font-display:swap;src:url(font/fell.woff2)}
+@font-face{font-family:Fell;font-style:italic;font-display:swap;src:url(font/fell-i.woff2)}
+@font-face{font-family:FellSC;font-display:swap;src:url(font/fell-sc.woff2)}
 /* palette: calce, lino, loden, ottone antico, inchiostro */
-:root{color-scheme:light;--calce:#EEEAE2;--chiaro:#F7F4ED;--lino:#D5CDBF;--loden:#2C342F;--ottone:#7F6638;--ink:#2B2B27;--soft:#5F5C53;--tavolo:#DAD3C6;--vino:#6E3138;--e:cubic-bezier(.2,.7,.2,1);
+/* carattere della carta stampata; il polacco usa Cormorant, perche IM Fell non ha le sue lettere */
+:root{--f:Fell,CG,Georgia,serif;color-scheme:light;--calce:#EEEAE2;--chiaro:#F7F4ED;--lino:#D5CDBF;--loden:#2C342F;--ottone:#7F6638;--ink:#2B2B27;--soft:#5F5C53;--tavolo:#DAD3C6;--vino:#6E3138;--e:cubic-bezier(.2,.7,.2,1);
 --grana:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035 .6' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+html:lang(pl){--f:CG,Georgia,serif}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--tavolo) var(--grana);color:var(--ink);font:500 20px/1.4 CG,Georgia,serif;overflow-x:clip;font-variant-numeric:lining-nums}
-h1,h2,h3,p{margin:0;font-weight:500}button,input,textarea{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer}a{color:inherit}
+body{margin:0;background:var(--tavolo) var(--grana);color:var(--ink);font:400 19px/1.4 var(--f);overflow-x:clip;font-variant-numeric:lining-nums}
+h1,h2,h3,p{margin:0;font-weight:400}button,input,textarea{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer}a{color:inherit}
 .s{font:400 14px/1.4 Jost,system-ui,sans-serif}
 :focus-visible{outline:1.5px solid var(--ottone);outline-offset:4px}
 
 #cover{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;text-align:center;background:linear-gradient(#f4f1ea,#e6e3da 70%)}
 #cover .t{position:relative;z-index:2;padding-top:clamp(44px,10svh,110px)}
 .shell{width:40px;height:40px;color:var(--ottone);--calce:#f4f1ea}
-#cover h1{font-size:clamp(46px,13vw,88px);line-height:1;letter-spacing:.005em;margin:18px 0 12px;color:var(--loden)}
+#cover h1{font-family:FellSC,Fell,Georgia,serif;font-weight:400;font-size:clamp(43px,12.2vw,84px);line-height:1;letter-spacing:.03em;margin:18px 0 12px;color:var(--loden)}
 #cover p{color:var(--soft);font-size:20px;font-style:italic}
 .go{position:absolute;z-index:3;bottom:max(34px,env(safe-area-inset-bottom));left:50%;translate:-50% 0;color:var(--loden);font-size:21px;font-style:italic;white-space:nowrap;padding:12px 18px 14px}
 .go::after{content:"";position:absolute;left:18px;right:18px;bottom:10px;height:1px;background:var(--ottone);transform-origin:left;animation:tr 1.4s 2.300s var(--e) both}
@@ -60,19 +65,19 @@ h1,h2,h3,p{margin:0;font-weight:500}button,input,textarea{font:inherit;color:inh
 section{position:relative;max-width:640px;width:calc(100% - 28px);margin:26px auto 0;padding:32px 24px 30px;scroll-margin-top:106px;background:var(--chiaro);box-shadow:0 1px 2px #3a352a33,0 14px 34px -8px #3a352a4d}
 section::before{content:"";position:absolute;inset:7px;border:1px solid #7f66384d;pointer-events:none}
 .fascia+section{margin-top:-58px}
-section h2{text-align:center;font-size:38px;line-height:1.1;color:var(--loden)}section h2.c{font-style:italic}.vini section h2{color:var(--vino)}
+section h2{text-align:center;font-size:35px;line-height:1.1;color:var(--loden)}section h2.c{font-style:italic}.vini section h2{color:var(--vino)}
 section .sub{text-align:center;color:var(--soft);margin:2px 0 6px}
 .marca{text-align:center;font-size:23px;line-height:1.2;color:var(--ottone);margin:4px 0 10px}.marca .s{display:block;margin-top:3px}.mt{text-align:center;max-width:22em;margin:0 auto 14px;padding-bottom:14px;border-bottom:1px solid #7f66383d;font-size:18px;line-height:1.35;font-style:italic;color:var(--soft);text-wrap:balance}
 .filo{display:block;width:120px;height:8px;margin:9px auto 7px;fill:none;stroke:var(--ottone);stroke-width:1;stroke-linecap:round}
 .filo path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.400s .1s var(--e)}.vis .filo path{stroke-dashoffset:0}
 .it{display:block;width:100%;text-align:start;padding:13px 0;text-wrap:pretty}
-.it b{font-weight:500;font-size:22.500px;line-height:1.25;transition:color .4s}
+.it b{font-weight:400;font-size:21px;line-height:1.25;transition:color .4s}
 .it i{display:block;font-size:17.500px;color:var(--soft);line-height:1.3;margin-top:2px}.it .s{display:block;color:var(--soft);margin-top:3px}
-.it .p{font-size:19px;color:var(--soft);white-space:nowrap;margin-left:.6em}
+.it .p{font-family:CG,Georgia,serif;font-weight:500;font-size:20px;color:var(--soft);white-space:nowrap;margin-left:.6em}
 .it .n{color:var(--ottone);font:400 15px Jost,sans-serif;white-space:nowrap}.it .n:not(:empty)::before{content:"\00a0×"}.it.on b{color:var(--ottone)}
 .it .top{display:block;font:400 14px Jost,sans-serif;color:var(--ottone);margin-bottom:3px}
 .cen .it{text-align:center;text-wrap:balance;padding:15px 0 4px}.cen .it .p{display:block;margin:5px 0 0}.cen .w{margin:0 auto 12px}
-.cons{margin:16px -8px 14px;padding:14px 12px 8px;background:#E9E2D3;box-shadow:inset 0 0 0 1px #7f663866,0 6px 16px -8px #3a352a59}.cons .it{padding:4px 0}.cons .it b{font-size:25px}.cons .top::after{content:"";display:block;width:34px;height:1px;background:var(--ottone);margin:7px 0 6px}.cen .cons .top::after{margin-inline:auto}
+.cons{margin:16px -8px 14px;padding:14px 12px 8px;background:#E9E2D3;box-shadow:inset 0 0 0 1px #7f663866,0 6px 16px -8px #3a352a59}.cons .it{padding:4px 0}.cons .it b{font-size:23px}.cons .top::after{content:"";display:block;width:34px;height:1px;background:var(--ottone);margin:7px 0 6px}.cen .cons .top::after{margin-inline:auto}
 .w{display:block;min-height:44px;text-wrap:balance;font-size:18px;font-style:italic;color:var(--vino);line-height:1.3;padding:4px 0}.w u{text-decoration-color:#6e313873;text-underline-offset:4px;text-decoration-thickness:1px}
 .lampo{animation:la 2.600s}@keyframes la{0%,60%{background:#7f663829}}
 .af{text-align:center;max-width:23em;margin:26px auto 8px;padding-top:20px;border-top:1px solid #7f66383d;font-size:20px;line-height:1.34;font-style:italic;color:var(--soft);text-wrap:balance}.af cite{display:block;margin-top:7px;font:400 13.500px Jost,sans-serif;color:var(--ottone)}
