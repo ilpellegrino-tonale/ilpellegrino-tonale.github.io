@@ -90,6 +90,7 @@ footer .af{color:#E4DFD3;margin:0 auto 54px;font-size:22px}footer .af cite{color
 .cop{text-align:center;color:var(--soft);font-style:italic;margin-top:34px}
 
 footer{box-shadow:inset 0 14px 22px -14px #0009;background:var(--loden);color:#E4DFD3;text-align:center;padding:64px 24px calc(96px + env(safe-area-inset-bottom,0px))}
+footer .rec{max-width:380px;margin:0 auto 54px;padding:34px 24px 36px;color:var(--testo,#2B2B27)}footer .rec h2{font-size:27px;margin:0 0 8px;color:#2C342F}footer .rec p{margin:0 0 16px;font-size:18px;color:#5F5C53}footer .rec a{font-style:italic;color:#7F6638;padding:12px 6px 5px;border-bottom:1px solid #7F6638}
 footer .logo{width:150px;height:150px;margin:0 auto 34px;background:#D9CDB4;-webkit-mask:url(img/logo.png) center/contain no-repeat;mask:url(img/logo.png) center/contain no-repeat}
 footer a,footer button{display:inline-block;padding:9px 6px;text-decoration:none;font-size:20px;overflow-wrap:anywhere}
 footer .lk{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 22px;margin-top:26px;padding-top:24px;border-top:1px solid #ffffff24;max-width:520px;margin-inline:auto}
@@ -135,6 +136,7 @@ svg.i{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.3;stro
 <script>
 {
 const URL_MENU='https://ilpellegrino-tonale.github.io/',TEL='+39 0364 903933',MAIL='ristorante@hotel-lamirandola.it',WEB='www.hotel-lamirandola.it',IND='Loc. Ospizio 3, Passo del Tonale (TN)';
+const REC='https://search.google.com/local/writereview?placeid=ChIJqZrXdwtUgkcRIhn1luUlIRE';
 const MAPS='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Hotel La Mirandola, Loc. Ospizio 3, Passo del Tonale');
 const L=['it','en','de','fr','es','pl'],LN=['Italiano','English','Deutsch','Français','Español','Polski'];
 const AREE=[{id:'cucina',n:T.cuc,c:['scoperta','incominciare','mezzo','finire']},{id:'vini',n:T.vin,c:['calice','vini']},{id:'bar',n:T.bar,c:['cocktail','birre','caldi','te','caffetteria','distillati','analcolici']}];
@@ -169,7 +171,7 @@ function draw(){
  const nx=AREE[AREE.indexOf(area)+1];
  $('#v').className=area.id;
  $('#v').innerHTML=fascia()+area.s.map((s,n)=>`<section id="s-${s.id}" class="${s.c.food?'cen':''}"><div class="rv h"><h2 class="${s.sub?'c':''}">${t(s.n)}</h2>${FILO}${s.sub?`<p class="sub s">${t(s.sub)}</p>`:''}${s.c.marca?`<p class="marca">${s.c.marca}<span class="s">${s.c.linea}</span></p>${area.s.find(z=>z.c===s.c)===s?`<p class="mt">${t(s.c.mt)}</p>`:''}`:''}</div>${s.i.map((x,i)=>x.top?`<div class="cons">${item(x,i)}</div>`:item(x,i)).join('')}</section>`).join('')+`<p class="cop">${t(T.tap)}</p>`+(area.id==='cucina'?`<p class="cop">${t(T.cop).replace(/€ ?2|2 €/,'2')}</p>`:area.id==='vini'?`<p class="cop">${t(T.bt)}<br>${t(T.w)}</p>`:`<p class="cop">${t(MENU.find(m=>m.id==='birre').n)}: ${t(T.b).toLowerCase()}<br>${t(T.cl)}</p>`)+`<p class="cop" style="margin-top:6px">${t(T.eu)}</p>`+(nx?`<button class="next" data-area="${nx.id}">${t(nx.n)}</button>`:'');
- $('#piede').innerHTML=af('fine')+`<div class="logo" role="img" aria-label="La Mirandola, dimora storica"></div><p>${IND}</p><a href="tel:${TEL.replace(/ /g,'')}">${TEL}</a><br><a href="mailto:${MAIL}">${MAIL}</a><br><a target="_blank" rel="noopener" href="https://${WEB}">${WEB}</a><div class="lk"><button data-open="allergeni">${t(T.all)}</button><a target="_blank" rel="noopener" href="${MAPS}">${t(T.map)}</a><a target="_blank" rel="noopener" href="${MAPS}">${t(T.revb)}</a><button data-open="share">${t(T.share)}</button></div>`;
+ $('#piede').innerHTML=af('fine')+`<section class="rec"><h2>${t(T.rev)}</h2><p>${t(T.revp)}</p><a target="_blank" rel="noopener" href="${REC}">${t(T.revb)}</a></section><div class="logo" role="img" aria-label="La Mirandola, dimora storica"></div><p>${IND}</p><a href="tel:${TEL.replace(/ /g,'')}">${TEL}</a><br><a href="mailto:${MAIL}">${MAIL}</a><br><a target="_blank" rel="noopener" href="https://${WEB}">${WEB}</a><div class="lk"><button data-open="allergeni">${t(T.all)}</button><a target="_blank" rel="noopener" href="${MAPS}">${t(T.map)}</a><button data-open="share">${t(T.share)}</button></div>`;
  $('#torna').textContent='← '+t(T.back);bar();watch();
 }
 function watch(){io?.disconnect();spy?.disconnect();const r=document.querySelectorAll('#v .rv');
