@@ -85,7 +85,9 @@ const MENU=[
  {g:['Whisky e rum','Whisky and rum','Whisky und Rum','Whiskys et rhums','Whisky y ron','Whisky i rum']},it('Nikka Days',8),it('Wild Turkey Rye',7),it('Diplomático Mantuano',6),it(['Ron Santiago 8 anni','Ron Santiago 8 years','Ron Santiago 8 Jahre','Ron Santiago 8 ans','Ron Santiago 8 años','Ron Santiago 8-letni'],6),it('Don Papa Baroko',7)]},
 {id:'analcolici',n:['Acqua e bibite','Water and soft drinks','Wasser und Softdrinks','Eaux et sodas','Agua y refrescos','Woda i napoje'],i:[
  it(['Acqua naturale','Still water','Stilles Wasser','Eau plate','Agua sin gas','Woda niegazowana'],2,'0,75 L'),
+ it(['Acqua naturale','Still water','Stilles Wasser','Eau plate','Agua sin gas','Woda niegazowana'],1.5,'0,5 L'),
  it(['Acqua frizzante','Sparkling water','Sprudelwasser','Eau gazeuse','Agua con gas','Woda gazowana'],2,'0,75 L'),
+ it(['Acqua frizzante','Sparkling water','Sprudelwasser','Eau gazeuse','Agua con gas','Woda gazowana'],1.5,'0,5 L'),
  it(['Succhi di frutta','Fruit juices','Fruchtsäfte','Jus de fruits','Zumos de fruta','Soki owocowe'],3.5,null,{d:['pesca, pera, arancia o mirtillo','peach, pear, orange or blueberry','Pfirsich, Birne, Orange oder Heidelbeere','pêche, poire, orange ou myrtille','melocotón, pera, naranja o arándano','brzoskwinia, gruszka, pomarańcza lub borówka']}),
  it('Fever-Tree',3.5,null,{d:['tonica o ginger beer','tonic or ginger beer','Tonic oder Ginger Beer','tonic ou ginger beer','tónica o ginger beer','tonik lub ginger beer']}),
  it(['Tè freddo','Iced tea','Eistee','Thé glacé','Té frío','Mrożona herbata'],3,null,{d:['pesca o limone','peach or lemon','Pfirsich oder Zitrone','pêche ou citron','melocotón o limón','brzoskwinia lub cytryna']}),
