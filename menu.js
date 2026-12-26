@@ -39,7 +39,7 @@ const MENU=[
  {g:['Vini della casa','House wines','Hausweine','Vins de la maison','Vinos de la casa','Wina domowe']},it('Trebbiano Abstractum',12,bot),it('Sangiovese Abstractum',12,bot)]},
 {id:'cocktail',n:['Aperitivi e cocktail','Aperitifs and cocktails','Aperitifs und Cocktails','Apéritifs et cocktails','Aperitivos y cócteles','Aperitify i koktajle'],i:[
  {g:['Aperitivi','Aperitifs','Aperitifs','Apéritifs','Aperitivos','Aperitify']},
- it('Spritz Aperol',7),it('Spritz Campari',7),it('Hugo',7),it('Vermouth Cocchi Storico',6),it('Vermouth Carpano Antica Formula',6),
+ it('Spritz Aperol',7),it('Spritz Campari',8),it('Hugo',7),it('Vermouth Cocchi Storico',6),it('Vermouth Carpano Antica Formula',6),
  it('Martini',4,null,{d:['Rosso o Extra Dry','Rosso or Extra Dry','Rosso oder Extra Dry','Rosso ou Extra Dry','Rosso o Extra Dry','Rosso lub Extra Dry']}),
  it('Crodino',3.5),it('Sanbitter',3.5),
  {g:['Cocktail','Cocktails','Cocktails','Cocktails','Cócteles','Koktajle']},
