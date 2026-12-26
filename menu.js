@@ -5,7 +5,7 @@
    f = 1 se surgelato all'origine, img = 'img/nome.jpg' per la foto,
    top = 1 per "il nostro consiglio", w = 'categoria|vino' per l'abbinamento,
    d = riga di descrizione sotto il nome, z = denominazione e vitigni (vini), v = scelte da fare prima di aggiungere alla lista */
-/* ALOK: 1 = "Allergeni: ..." e scelta di quelli da evitare; 0 = "Contiene almeno ..." con avviso di elenco non completo */
+/* ALOK: 1 = numeri degli allergeni accanto al nome del piatto e pagina con la scelta di quelli da evitare; 0 = "Contiene almeno ..." con avviso di elenco non completo */
 const ALOK=1;
 const it=(n,p,u,o)=>({n,p,u,a:null,...o});
 const cal=['calice','glass','Glas','verre','copa','kieliszek'],bot='0,75 L';
@@ -115,6 +115,10 @@ ask:['Per gli allergeni di ogni piatto chiedi al nostro personale.','For the all
 alm:['Contiene almeno','Contains at least','Enthält mindestens','Contient au moins','Contiene al menos','Zawiera co najmniej'],
 chi:['chiedi al personale','please ask our staff','bitte fragen Sie unser Personal','demandez à notre personnel','consulta a nuestro personal','prosimy zapytać obsługę'],
 parz:['Sotto i piatti trovi solo una parte degli allergeni: l’elenco non è completo. Per tutti gli altri chiedi al nostro personale.','Under each dish you will find only some of the allergens: the list is not complete. For all the others, please ask our staff.','Bei den Gerichten steht nur ein Teil der Allergene: Die Liste ist nicht vollständig. Nach allen anderen fragen Sie bitte unser Personal.','Sous les plats figure seulement une partie des allergènes : la liste n’est pas complète. Pour tous les autres, adressez-vous à notre personnel.','Debajo de los platos aparece solo una parte de los alérgenos: la lista no está completa. Para todos los demás, consulta a nuestro personal.','Pod daniami podana jest tylko część alergenów: lista nie jest pełna. O wszystkie pozostałe prosimy pytać obsługę.'],
+num:['I numeri accanto ai piatti indicano gli allergeni','The numbers next to the dishes indicate allergens','Die Zahlen neben den Gerichten bezeichnen die Allergene','Les chiffres à côté des plats indiquent les allergènes','Los números junto a los platos indican los alérgenos','Liczby przy daniach oznaczają alergeny'],
+pp:['Piatto per piatto','Dish by dish','Gericht für Gericht','Plat par plat','Plato por plato','Danie po daniu'],
+bev:['Vini e birre','Wines and beers','Weine und Biere','Vins et bières','Vinos y cervezas','Wina i piwa'],
+bevp:['Per le altre bevande chiedi al nostro personale.','For other drinks, please ask our staff.','Zu den anderen Getränken fragen Sie bitte unser Personal.','Pour les autres boissons, adressez-vous à notre personnel.','Para las demás bebidas, consulta a nuestro personal.','O pozostałe napoje prosimy pytać obsługę.'],
 avoid:['Tocca quelli da evitare: li segnaliamo sui piatti.','Tap the ones to avoid: we flag them on the dishes.','Tippen Sie an, was Sie meiden: Wir markieren es bei den Gerichten.','Touchez ceux à éviter : nous les signalons sur les plats.','Toca los que quieras evitar: los señalamos en los platos.','Dotknij tych, których unikasz: oznaczymy je przy daniach.'],
 has:['Contiene','Contains','Enthält','Contient','Contiene','Zawiera'],froz:['prodotto surgelato all’origine','frozen at origin','tiefgekühlt','surgelé à l’origine','congelado en origen','produkt mrożony'],
 w:['Contengono solfiti','Contain sulphites','Enthalten Sulfite','Contiennent des sulfites','Contienen sulfitos','Zawierają siarczyny'],b:['Contengono glutine','Contain gluten','Enthalten Gluten','Contiennent du gluten','Contienen gluten','Zawierają gluten'],
