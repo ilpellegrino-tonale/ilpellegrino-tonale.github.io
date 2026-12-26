@@ -132,7 +132,7 @@ svg.i{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.3;stro
 <button id="lista" class="off"></button><button id="torna" hidden></button>
 <dialog id="d"><div class="dh"><h2></h2><button class="x"><svg class="i" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><div class="db"></div></dialog>
 
-<script src="menu.js?v=17"></script>
+<script src="menu.js?v=18"></script>
 <script>
 {
 const URL_MENU='https://ilpellegrino-tonale.github.io/',TEL='+39 0364 903933',MAIL='ristorante@hotel-lamirandola.it',WEB='www.hotel-lamirandola.it',IND='Loc. Ospizio 3, Passo del Tonale (TN)';
@@ -170,7 +170,7 @@ function draw(){
  $('#sez').innerHTML=area.s.map(s=>`<button data-sez="${s.id}">${t(s.l)}</button>`).join('');
  const nx=AREE[AREE.indexOf(area)+1];
  $('#v').className=area.id;
- $('#v').innerHTML=fascia()+area.s.map((s,n)=>`<section id="s-${s.id}" class="${s.c.food?'cen':''}"><div class="rv h"><h2 class="${s.sub?'c':''}">${t(s.n)}</h2>${FILO}${s.sub?`<p class="sub s">${t(s.sub)}</p>`:''}${s.c.marca?`<p class="marca">${s.c.marca}<span class="s">${s.c.linea}</span></p>${area.s.find(z=>z.c===s.c)===s?`<p class="mt">${t(s.c.mt)}</p>`:''}`:''}</div>${s.i.map((x,i)=>x.top?`<div class="cons">${item(x,i)}</div>`:item(x,i)).join('')}</section>`).join('')+`<p class="cop">${t(T.tap)}</p>`+(area.id==='cucina'?`<p class="cop">${t(T.cop).replace(/€ ?2|2 €/,'2')}</p>`:area.id==='vini'?`<p class="cop">${t(T.bt)}<br>${t(T.w)}</p>`:`<p class="cop">${t(MENU.find(m=>m.id==='birre').n)}: ${t(T.b).toLowerCase()}<br>${t(T.cl)}</p>`)+`<p class="cop" style="margin-top:6px">${t(T.eu)}</p>`+(nx?`<button class="next" data-area="${nx.id}">${t(nx.n)}</button>`:'');
+ $('#v').innerHTML=fascia()+area.s.map((s,n)=>`<section id="s-${s.id}" class="${s.c.food?'cen':''}"><div class="rv h"><h2 class="${s.sub?'c':''}">${t(s.n)}</h2>${FILO}${s.sub?`<p class="sub s">${t(s.sub)}</p>`:''}${s.c.marca?`<p class="marca">${s.c.marca}<span class="s">${s.c.linea}</span></p>${area.s.find(z=>z.c===s.c)===s?`<p class="mt">${t(s.c.mt)}</p>`:''}`:''}</div>${s.i.map((x,i)=>x.top?`<div class="cons">${item(x,i)}</div>`:item(x,i)).join('')}</section>`).join('')+`<p class="cop">${t(area.id==='vini'?T.tapv:area.id==='bar'?T.tapb:T.tap)}</p>`+(area.id==='cucina'?`<p class="cop">${t(T.cop).replace(/€ ?2|2 €/,'2')}</p>`:area.id==='vini'?`<p class="cop">${t(T.bt)}<br>${t(T.w)}</p>`:`<p class="cop">${t(MENU.find(m=>m.id==='birre').n)}: ${t(T.b).toLowerCase()}<br>${t(T.cl)}</p>`)+`<p class="cop" style="margin-top:6px">${t(T.eu)}</p>`+(nx?`<button class="next" data-area="${nx.id}">${t(nx.n)}</button>`:'');
  $('#piede').innerHTML=af('fine')+`<section class="rec"><h2>${t(T.rev)}</h2><p>${t(T.revp)}</p><a target="_blank" rel="noopener" href="${REC}">${t(T.revb)}</a></section><div class="logo" role="img" aria-label="La Mirandola, dimora storica"></div><p>${IND}</p><a href="tel:${TEL.replace(/ /g,'')}">${TEL}</a><br><a href="mailto:${MAIL}">${MAIL}</a><br><a target="_blank" rel="noopener" href="https://${WEB}">${WEB}</a><div class="lk"><button data-open="allergeni">${t(T.all)}</button><a target="_blank" rel="noopener" href="${MAPS}">${t(T.map)}</a><button data-open="share">${t(T.share)}</button></div>`;
  $('#torna').textContent='← '+t(T.back);bar();watch();
 }
