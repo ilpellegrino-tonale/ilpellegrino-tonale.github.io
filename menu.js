@@ -5,7 +5,7 @@
    f = 1 se surgelato all'origine, img = 'img/nome.jpg' per la foto,
    top = 1 per "il nostro consiglio", w = 'categoria|vino' per l'abbinamento,
    d = riga di descrizione sotto il nome, z = denominazione e vitigni (vini), v = scelte da fare prima di aggiungere alla lista */
-/* ALOK: 1 = numeri degli allergeni accanto al nome del piatto e pagina con la scelta di quelli da evitare; 0 = "Contiene almeno ..." con avviso di elenco non completo */
+/* ALOK: 1 = numeri degli allergeni in fondo alla seconda riga del piatto e pagina con la scelta di quelli da evitare; 0 = "Contiene almeno ..." con avviso di elenco non completo */
 const ALOK=1;
 const it=(n,p,u,o)=>({n,p,u,a:null,...o});
 const cal=['calice','glass','Glas','verre','copa','kieliszek'],bot='0,75 L';
